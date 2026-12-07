@@ -7,13 +7,22 @@ import { loadPackage } from "./pi.js";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 
-it("the pinned pi loads the one skill named for the package, and nothing else", async () => {
+const manifest = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { comchatx: { prompts: Record<string, { zh: string }> } };
+
+it("the pinned pi loads the one skill named for the package and its templates, and no extension", async () => {
   const { loader } = await loadPackage(ROOT);
   const skills = loader.getSkills();
   expect(skills.diagnostics).toEqual([]);
   expect(skills.skills.map((skill) => [skill.name, skill.filePath])).toEqual([["cx-feishu", join(ROOT, "skills", "cx-feishu", "SKILL.md")]]);
   expect(loader.getExtensions().extensions).toEqual([]);
-  expect(loader.getPrompts().prompts).toEqual([]);
+  // Try it puts a template's description in the box, in Chinese from the `comchatx` field: it is the template's own sentence, which `/<name>` sends.
+  const { prompts, diagnostics: unread } = loader.getPrompts();
+  expect(unread).toEqual([]);
+  expect(prompts.map((prompt) => prompt.name).sort()).toEqual(Object.keys(manifest.comchatx.prompts).sort());
+  for (const prompt of prompts) {
+    expect(prompt.content.trim(), prompt.name).toBe(`${prompt.description} $@`);
+    expect(manifest.comchatx.prompts[prompt.name]?.zh, prompt.name).toMatch(/[一-鿿]/);
+  }
 });
 
 it("the skill's description says what it needs and how both packages install", async () => {
@@ -29,14 +38,14 @@ it("the package neither bundles nor lists pi-channels, and carries no install sc
   for (const field of ["dependencies", "peerDependencies", "optionalDependencies", "bundleDependencies", "bundledDependencies"]) expect(manifest[field], field).toBeUndefined();
   for (const field of ["devDependencies", "overrides"]) expect(JSON.stringify(manifest[field]), field).not.toContain("pi-channels");
   expect(manifest["scripts"]).toEqual({ typecheck: "tsc --noEmit", test: "vitest run" });
-  expect(manifest["pi"]).toEqual({ skills: ["./skills"] });
+  expect(manifest["pi"]).toEqual({ skills: ["./skills"], prompts: ["./prompts"] });
   expect(readdirSync(ROOT)).not.toContain("extensions");
 });
 
 it("the comchatx field draws the card in Chinese, carries no description the page never draws, and names pi-channels in builds, never in needs, since it ships no skill of its name", () => {
   const manifest = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as Record<string, any>;
   const card = manifest["comchatx"];
-  expect(Object.keys(card).sort()).toEqual(["about", "builds", "mark", "name", "nameZh", "order", "section", "skills"]);
+  expect(Object.keys(card).sort()).toEqual(["about", "builds", "mark", "name", "nameZh", "order", "prompts", "section", "skills"]);
   expect(card.name).toBe("Feishu Connector");
   expect(card.nameZh).toBe("飞书连接器");
   expect(card.skills).toEqual({ "cx-feishu": { zh: "把 cx 的报告和提醒发到你的飞书群。", en: "Sends cx's reports and alerts to Feishu." } });

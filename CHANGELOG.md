@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.8
+
+- Templates the Plugins page draws under Try it: `feishu-brief`, `feishu-daily` in `prompts/`, each one task in the seller's words, its Chinese in `comchatx.prompts`.
+
 ## 0.1.7
 
 - The README's first paragraph, in English and Chinese, loses its last sentence, the one naming Scheduled Tasks and Amazon Listing Watch (signed on 2026-11-18).
