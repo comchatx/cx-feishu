@@ -1,6 +1,6 @@
 {
   "name": "cx-feishu",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Sends cx's reports and check results to your Feishu group.",
   "license": "MIT",
   "author": "ComChatX",
@@ -21,6 +21,14 @@
         "zh": "把 cx 的报告和提醒发到你的飞书群。",
         "en": "Sends cx's reports and alerts to Feishu."
       }
+    },
+    "prompts": {
+      "feishu-brief": {
+        "zh": "把这次对话查到的结论写成一份带标题的简报，发到飞书群。"
+      },
+      "feishu-daily": {
+        "zh": "每个工作日晚上 6 点，把当天各站点的订单、销售额和退款发到飞书群。"
+      }
     }
   },
   "homepage": "https://github.com/comchatx/cx-feishu#readme",
@@ -36,10 +44,14 @@
   "pi": {
     "skills": [
       "./skills"
+    ],
+    "prompts": [
+      "./prompts"
     ]
   },
   "files": [
     "skills",
+    "prompts",
     "README.zh-CN.md"
   ],
   "scripts": {
