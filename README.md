@@ -1,3 +1,5 @@
+ComChatX no longer offers the Feishu Connector.
+
 cx sends reports, reminders and check results to your Feishu group, where you and everyone in it can read them without opening ComChatX.
 
 Some things you can ask:
