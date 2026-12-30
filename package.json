@@ -1,6 +1,6 @@
 {
   "name": "cx-feishu",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Sends cx's reports and check results to your Feishu group.",
   "license": "MIT",
   "author": "ComChatX",
@@ -37,9 +37,6 @@
     "url": "git+https://github.com/comchatx/cx-feishu.git"
   },
   "bugs": "https://github.com/comchatx/cx-feishu/issues",
-  "keywords": [
-    "pi-package"
-  ],
   "type": "module",
   "pi": {
     "skills": [
